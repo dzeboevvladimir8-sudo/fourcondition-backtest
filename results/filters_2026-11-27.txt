@@ -1,0 +1,29 @@
+FILTER TEST — python filters_test.py --end 2026-11-27
+training window 2016-11-26 -> 2022-11-26 (holdout untouched), primary exit hold10
+universe: 259 tickers (missing: AVB, BK, CFLT, EQR, WBA)
+raw signals: 34076   allowed: 26355   blocked: 7721
+
+POOLED  allowed hold10 +0.17% | blocked +0.54% | diff +0.37%  95% CI [-0.22%, +0.94%]
+   hold5  allowed -0.04%  blocked +0.06%
+   hold10 allowed +0.17%  blocked +0.54%
+   hold20 allowed +0.55%  blocked +1.16%
+   losses <= -10% in 10d: allowed 2.3%  blocked 4.8%
+   worst 5% of trades:     allowed -7.14%  blocked -9.82%
+   VERDICT: NOT PROVEN (CI includes 0)
+
+PER FILTER (signals blocked by this filter first, vs all allowed):
+  penny       n=    0  (too few to judge)
+  earnings    n= 2805  blocked +0.36% vs allowed +0.17%  diff +0.19%  CI [-0.36%, +0.74%]  big-loss 4.1% vs 2.3%
+  fresh_low   n= 3902  blocked +0.69% vs allowed +0.17%  diff +0.52%  CI [-0.35%, +1.45%]  big-loss 4.0% vs 2.3%
+  trend_gate  n=  963  blocked +0.59% vs allowed +0.17%  diff +0.42%  CI [-1.14%, +1.92%]  big-loss 9.3% vs 2.3%
+  velocity    n=   51  blocked -1.65% vs allowed +0.17%  diff -1.82%  CI [-5.86%, +3.44%]  big-loss 21.6% vs 2.3%
+
+PER STRATEGY (hold10):
+  S1 Conservative Income    allowed n= 1296 +1.00%  blocked n= 2067 +0.84%
+  S2 Growth Momentum        allowed n=   83 +2.16%  blocked n=   76 +1.09%
+  S3 Value Dip Buyer        allowed n= 1094 +0.44%  blocked n=  375 -0.28%
+  S4 Sector Rotation        allowed n=  787 -0.30%  blocked n=   64 -0.63%
+  S5 Breakout Hunter        allowed n= 1082 +0.08%  blocked n=  368 -0.41%
+  S6 Defensive Bear         allowed n=16449 +0.01%  blocked n= 1954 +0.51%
+  S8 Blue Chip Stability    allowed n= 4428 +0.47%  blocked n=  340 +0.78%
+  S9 Earnings Recovery      allowed n= 1136 +0.37%  blocked n= 2477 +0.56%
