@@ -36,6 +36,14 @@ The bot offers three strategies. The table shows each at the holding period the 
 
 **Nine strategies were tested; six were retired** because their alerts did no better than ordinary days: Value Dip Buyer, Sector Rotation, Breakout Hunter, Defensive Bear, Small Cap Momentum and Blue Chip Stability. The full table, with every strategy and four exit rules, is in [`results/backtest_2026-11-27.txt`](results/backtest_2026-11-27.txt).
 
+## Crypto: a pre-registered test that failed
+
+The three stock strategies don't work on crypto, so we tried to find one that does, and set the rules before looking at any result ([`crypto_research.py`](crypto_research.py), committed first in `75546c3`). Three momentum ideas were trained on 2016–2022. One qualified: buying a close above the prior 50-day high, in an uptrend, on rising volume, which beat ordinary crypto days by **+11.3% per trade** in training.
+
+Then came the one test it had never seen, Nov 2022 to Nov 2026: **−1.1% per trade *worse* than ordinary days** (116 trades). It failed, so no crypto strategy ships. Most of the training edge came from crypto's 2017 and 2020–21 bubbles and didn't carry into the newer market. Full output: [`results/crypto_research_2026-11-27.txt`](results/crypto_research_2026-11-27.txt).
+
+We publish this because a test that can fail is the only kind worth trusting.
+
 ## What this does *not* show
 
 Read these before trusting any number above.
@@ -55,6 +63,7 @@ Read these before trusting any number above.
 | `rules.py` | The live bot's strategy and filter code, exported verbatim |
 | `filters_test.py` | Do the risk filters keep you out of bad trades? (training window only) |
 | `research.py` | Testing new indicator ideas with a locked holdout period |
+| `crypto_research.py` | The pre-registered crypto strategy test (failed, see above) |
 | `results/` | The published run's full output |
 
 ## Not financial advice
