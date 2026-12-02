@@ -342,6 +342,26 @@ def download(tickers, years=YEARS):
             except Exception:
                 missing.append(t)
         time.sleep(1)
+    # Yahoo sometimes drops tickers from a batch; retry each one alone so every run sees the same universe
+    for t in list(missing):
+        for _ in range(3):
+            try:
+                d = yf.download(t, start=start, end=end_excl, interval="1d", auto_adjust=False, actions=False,
+                                progress=False)
+                if isinstance(d.columns, pd.MultiIndex):
+                    d.columns = d.columns.get_level_values(0)
+                d = d.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
+                d = d[(d["close"] > 0) & (d["open"] > 0)]
+                if d.index.tz is not None:
+                    d.index = d.index.tz_localize(None)
+                if len(d) >= 260:
+                    data[t] = d.astype(float)
+                    data[t].to_csv(os.path.join(CACHE_DIR, f"{t}_{start}_{END}.csv"))
+                    missing.remove(t)
+                    break
+            except Exception:
+                pass
+            time.sleep(2)
     return data, missing
 
 
