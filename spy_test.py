@@ -2,6 +2,7 @@
 Do the strategies beat simply owning SPY? And can anything be changed so that they do?
 
     python spy_test.py --run        # downloads prices, prints the full report
+    python spy_test.py --forward    # paper trade: only signals after 30 Dec 2026, see FORWARD TEST below
     python spy_test.py --selftest   # offline checks on synthetic data
 
 RULES, fixed and committed before any result was seen (30 Dec 2026):
@@ -28,6 +29,12 @@ RULES, fixed and committed before any result was seen (30 Dec 2026):
     fully clean for overlays on them. Around 9 ideas are tried, so one fluke in training is likely.
 """
 from __future__ import annotations
+
+# FORWARD TEST, fixed on 31 Dec 2026 before any of these signals existed:
+#   RSa (top 5% momentum) narrowly failed the holdout, so it is paper traded instead of shipped. The live
+#   strategies are scored next to it. Nothing below may be edited; rules.py is frozen at this commit too.
+#   Signals count from 31 Dec 2026. One verdict, on signals up to 30 Jun 2027. PASS is the holdout rule: average vs SPY
+#   above 0 with t >= 1.65, average vs list above 0, at least 30 trades. Earlier looks are progress, not verdicts.
 
 import argparse
 import math
@@ -243,6 +250,19 @@ def study(m, end):
     return cands, train, picks
 
 
+FORWARD_START = pd.Timestamp("2026-12-31")
+
+
+def forward(m, end):
+    cands = build(m)
+    print(f"\nFORWARD TEST: signals from {FORWARD_START.date()}, finished by {end.date()}\n" + HEAD)
+    for name, (fam, h, sig) in cands.items():
+        if fam.startswith("live") or name.startswith("RSa"):
+            s = summary(pick_trades(m, sig, h, FORWARD_START, end + pd.Timedelta(days=1)))
+            ok = s and s["vs_spy"] > 0 and s["t_spy"] >= 1.65 and s["vs_list"] > 0 and s["n"] >= 30
+            print(line(name, s) + ("   meets the bar" if ok else "   not there"))
+
+
 def selftest():
     spy = bt.synthetic(100, drift=0.0004)
     names = sorted({t for s in LIVE for t in bt.STRATEGIES[s]["stocks"]} | set(rs.universe()))[:40]
@@ -282,20 +302,21 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", action="store_true")
+    ap.add_argument("--forward", action="store_true")
     ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--end", default=bt.END.isoformat())
+    ap.add_argument("--end", default=None)
     args = ap.parse_args()
     if args.selftest:
         return selftest()
-    if not args.run:
+    if not (args.run or args.forward):
         return ap.print_help()
-    bt.set_end(args.end)
+    bt.set_end(args.end or ("today" if args.forward else bt.END.isoformat()))
     want = sorted({t for s in LIVE for t in bt.STRATEGIES[s]["stocks"]} | set(rs.universe()) | {"SPY"})
     data, missing = bt.download(want)
     print(f"SPY TEST to {bt.END}. {len(data)} tickers, missing {len(missing)}: {', '.join(missing)}", flush=True)
     earn = bt.earnings_dates(list(data))
     print(f"Earnings dates for {len(earn)} stocks", flush=True)
-    study(Market(data, earn), pd.Timestamp(bt.END))
+    (forward if args.forward else study)(Market(data, earn), pd.Timestamp(bt.END))
     print("\nDONE", flush=True)
 
 

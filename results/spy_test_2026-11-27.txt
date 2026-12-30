@@ -1,0 +1,77 @@
+SPY TEST, python spy_test.py --run (rules fixed in commit 538fd31 before this run)
+201 tickers; missing: BK, CFLT, WBA
+Earnings dates for 200 stocks
+
+PART 1. THE LIVE STRATEGIES vs SPY, same days, after costs
+                                      n mths    win   >SPY     avg     SPY   vsSPY     t   vsList     t
+Conservative Income 20d             658  109  57.4%  45.0%  +1.06%  +1.54%  -0.47% -0.26   +0.17%  0.63
+  Nov 2016 - Nov 2021               280   55  64.6%  47.1%  +2.23%  +2.17%  +0.06% -0.69   +0.43%  0.23
+  Nov 2021 - now                    370   54  52.2%  43.0%  +0.25%  +1.17%  -0.91%  0.19   -0.01%  0.62
+Growth Momentum 10d                 148   78  60.8%  54.7%  +2.27%  +0.90%  +1.37%  0.55   +0.16% -0.28
+  Nov 2016 - Nov 2021                74   40  60.8%  51.4%  +1.92%  +0.80%  +1.12%  0.54   -1.08% -0.76
+  Nov 2021 - now                     74   38  60.8%  58.1%  +2.63%  +1.01%  +1.62%  0.22   +1.40%  0.34
+Earnings Recovery 20d               720  113  57.1%  52.4%  +2.16%  +1.01%  +1.15%  1.95   +0.69%  1.11
+  Nov 2016 - Nov 2021               289   54  58.5%  54.3%  +2.15%  +1.38%  +0.76%  1.71   +0.50%  1.46
+  Nov 2021 - now                    429   59  56.4%  51.3%  +2.22%  +0.77%  +1.45%  1.03   +0.84%  0.11
+
+As a real account (10 slots, idle money in cash)   per year   Sharpe   worst drop   trades taken
+  SPY, bought and held                              12.5%     0.74      -34.1%
+  Conservative Income                                6.5%     0.80      -14.5%          553
+  Growth Momentum                                    3.5%     0.73       -8.2%          148
+  Earnings Recovery                                 11.2%     0.71      -39.6%          619
+
+PART 2. IMPROVEMENTS, training only 2016-11-26 - 2022-11-26
+                                      n mths    win   >SPY     avg     SPY   vsSPY     t   vsList     t
+Conservative Income (live)          352   64  61.9%  50.0%  +1.79%  +1.53%  +0.26% -0.13   +0.28%  0.07
+Conservative Income +a market up    279   55  63.1%  49.5%  +1.91%  +1.61%  +0.29% -0.14   +0.46%  0.37
+Conservative Income +b beating SPY   72   20  59.7%  56.9%  +2.72%  +1.92%  +0.80%  1.53   +0.51%  1.75
+Conservative Income +c both          18   12  72.2%  77.8%  +5.95%  +2.77%  +3.18%  2.03   +3.57%  2.45
+Growth Momentum (live)               79   45  62.0%  51.9%  +1.85%  +0.81%  +1.04%  0.53   -0.84% -0.46
+Growth Momentum +a market up         69   38  59.4%  49.3%  +1.54%  +0.71%  +0.83%  0.28   -1.28% -0.75
+Growth Momentum +b beating SPY       52   33  63.5%  51.9%  +1.65%  +0.83%  +0.82%  0.39   -1.88% -1.54
+Growth Momentum +c both              45   28  62.2%  51.1%  +1.44%  +0.68%  +0.76%  0.37   -2.10% -1.35
+Earnings Recovery (live)            378   66  56.3%  53.2%  +1.64%  +0.89%  +0.75%  1.75   +0.22%  1.24
+Earnings Recovery +a market up      272   57  55.9%  52.6%  +1.22%  +0.77%  +0.45%  0.96   +0.19%  0.68
+Earnings Recovery +b beating SPY    166   52  61.4%  53.0%  +4.00%  +2.20%  +1.80%  1.10   +1.22%  0.91
+Earnings Recovery +c both            90   40  56.7%  51.1%  +2.51%  +1.19%  +1.32%  0.40   +1.41%  0.37
+R1a short-term reversal           12663   73  52.2%  47.6%  +0.09%  +0.17%  -0.08%  0.25   -0.15% -0.49
+R1b short-term reversal           13215   73  52.1%  47.3%  +0.09%  +0.18%  -0.09% -0.09   -0.16% -0.79
+R1c short-term reversal           13744   73  52.1%  47.4%  +0.09%  +0.18%  -0.10% -0.17   -0.17% -0.87
+R2a momentum pullback              4674   72  55.3%  49.7%  +0.49%  +0.38%  +0.11%  1.23   -0.07%  0.16
+R2b momentum pullback              2938   71  54.8%  49.9%  +0.57%  +0.43%  +0.14%  1.98   +0.00%  1.31
+R2c momentum pullback              1555   68  54.4%  49.3%  +0.67%  +0.59%  +0.08%  2.39   -0.02%  2.03
+B1a 52w-high breakout              1555   72  55.2%  48.9%  +0.87%  +0.58%  +0.29%  1.27   -0.09% -0.02
+B1b 52w-high breakout              2330   72  56.8%  49.8%  +0.87%  +0.61%  +0.26%  0.97   -0.12% -0.39
+B1c 52w-high breakout              1374   72  55.7%  48.0%  +1.10%  +0.80%  +0.31%  1.41   -0.03%  0.45
+E1a post-earnings drift             531   69  57.4%  52.4%  +1.20%  +0.59%  +0.60%  0.91   -0.02%  0.08
+E1b post-earnings drift             272   64  55.9%  53.7%  +1.49%  +0.58%  +0.90%  0.18   +0.34% -0.23
+E1c post-earnings drift             159   59  57.2%  54.7%  +2.05%  +0.22%  +1.83%  1.45   +1.24%  1.06
+L1a low-vol uptrend                2090   62  55.6%  49.3%  +1.13%  +0.94%  +0.19%  1.15   -0.25%  0.92
+L1b low-vol uptrend                3318   68  56.6%  49.5%  +1.16%  +0.89%  +0.27%  1.79   -0.10%  1.26
+L1c low-vol uptrend                4319   71  56.4%  49.0%  +1.07%  +0.83%  +0.24%  2.31   -0.12%  1.23
+RSa top 5% momentum                 861   72  58.4%  55.4%  +2.34%  +0.69%  +1.65%  2.61   +1.30%  2.23
+RSb top 10% momentum               1585   72  56.7%  53.5%  +2.03%  +0.69%  +1.34%  2.55   +0.93%  1.95
+RSc top 20% momentum               2915   72  55.3%  51.9%  +1.39%  +0.73%  +0.66%  1.77   +0.23%  0.71
+
+WHO QUALIFIES
+  Conservative Income a        best: Conservative Income +a market up     t=-0.14  out
+  Conservative Income b        best: Conservative Income +b beating SPY   t=1.53  out
+  Conservative Income c        best: Conservative Income +c both          t=2.03  out
+  Growth Momentum a            best: Growth Momentum +a market up         t=0.28  out
+  Growth Momentum b            best: Growth Momentum +b beating SPY       t=0.39  out
+  Growth Momentum c            best: Growth Momentum +c both              t=0.37  out
+  Earnings Recovery a          best: Earnings Recovery +a market up       t=0.96  out
+  Earnings Recovery b          best: Earnings Recovery +b beating SPY     t=1.10  out
+  Earnings Recovery c          best: Earnings Recovery +c both            t=0.40  out
+  R1 short-term reversal       best: R1a short-term reversal              t=0.25  out
+  R2 momentum pullback         best: R2c momentum pullback                t=2.39  out
+  B1 52w-high breakout         best: B1c 52w-high breakout                t=1.41  out
+  E1 post-earnings drift       best: E1c post-earnings drift              t=1.45  out
+  L1 low-vol uptrend           best: L1c low-vol uptrend                  t=2.31  out
+  RS momentum leaders          best: RSa top 5% momentum                  t=2.61  QUALIFIES
+
+HOLDOUT, one look: 2022-11-26 - 2026-11-27
+                                      n mths    win   >SPY     avg     SPY   vsSPY     t   vsList     t
+RSa top 5% momentum                 606   48  51.7%  47.0%  +2.76%  +1.32%  +1.43%  1.38   +1.42%  1.23   FAIL
+
+DONE

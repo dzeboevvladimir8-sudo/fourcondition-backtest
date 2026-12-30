@@ -2,7 +2,25 @@
 
 A reproducible 10-year test of the strategies behind [FourCondition](https://fourcondition.app), a Telegram bot that alerts when four technical conditions line up on a stock.
 
-Every strategy is compared with **buying the same stocks on ordinary days**. A strategy only earns its place if its alerts beat that baseline. Anyone can run this and get the same numbers.
+> **The short version: none of our strategies has been shown to beat simply holding an S&P 500 fund (SPY).** One trailed it, and two came out ahead by amounts that could be luck. Alerts are ideas to research, not an edge over the market.
+
+There are two tests here: against **SPY over the same days**, and against **buying the same stocks on ordinary days**. Anyone can run them and get the same numbers.
+
+## Do the strategies beat SPY? Not reliably
+
+Each trade is compared with holding SPY over exactly the same days, 27 Nov 2016 to 27 Nov 2026, after 0.10% costs per side. Dividends are left out of both.
+
+| Strategy | Trades | Average trade | SPY, same days | Trades that beat SPY | Difference | t |
+|---|---|---|---|---|---|---|
+| Growth Momentum, 10 days | 148 | +2.27% | +0.90% | 54.7% | +1.37% | 0.55 |
+| Earnings Recovery, 20 days | 720 | +2.16% | +1.01% | 52.4% | +1.15% | 1.95 |
+| Conservative Income, 20 days | 658 | +1.06% | +1.54% | 45.0% | **-0.47%** | -0.26 |
+
+A *t* below about 2 means the difference could easily be chance. Run as real accounts (10 positions, idle money in cash), all three made less than SPY's 12.5% a year: Earnings Recovery 11.2% with a worst drop of 40%, Conservative Income 6.5%, Growth Momentum 3.5%.
+
+**We tried to fix it, and nothing passed.** We tested nine changes to the strategies and six new ideas, with the rules committed before any result ([`538fd31`](https://github.com/dzeboevvladimir8-sudo/fourcondition-backtest/commit/538fd31)). One idea, buying the 5% of stocks with the strongest past year, earned a look at Nov 2022 to Nov 2026. It beat SPY by 1.43% per trade, but with t = 1.38 it **failed** the bar of 1.65. It is now being paper traded on new data (`python spy_test.py --forward`), with one verdict on 30 June 2027.
+
+**What we changed:** Conservative Income is closed to new users. Full output: [`results/spy_test_2026-11-27.txt`](results/spy_test_2026-11-27.txt).
 
 ## Run it yourself
 
@@ -12,6 +30,7 @@ cd fourcondition-backtest
 pip install -r requirements.txt
 python bt.py --selftest      # offline checks, about a minute
 python bt.py                 # the full test, about 10 minutes (downloads ~10 years of daily prices)
+python spy_test.py --run     # the comparison with SPY, about 5 minutes
 ```
 
 The test period is fixed: **27 Nov 2016 to 27 Nov 2026**, so everyone tests the same days. To test on newer data, use `python bt.py --end today`. Prices come from Yahoo Finance (free, no API key) and are cached in `data_cache/`, so reruns work offline and match exactly.
@@ -22,9 +41,11 @@ The test period is fixed: **27 Nov 2016 to 27 Nov 2026**, so everyone tests the 
 
 `rules.py` holds the bot's strategy and filter code, **copied word for word from the live bot** by an export script, not re-typed. As a check, the backtest also rebuilds each signal its own faster way and compares the two on thousands of random days. On the published run they agreed **100% of the time** (2,911 samples).
 
-## Results (27 Nov 2016 to 27 Nov 2026)
+## Against ordinary days on the same stocks (27 Nov 2016 to 27 Nov 2026)
 
-The bot offers three strategies. The table shows each at the holding period the bot suggests, on US stocks:
+This was our first test. It asks whether the signals pick better days than chance, **not** whether they beat the market, so read it together with the SPY test above. In that test, where each trade is compared with the same stock list over the same days, most of the edge below shrinks: +0.69% for Earnings Recovery, +0.17% for Conservative Income and +0.16% for Growth Momentum, none of them statistically clear.
+
+The table shows each at the holding period the bot suggests, on US stocks:
 
 | Strategy | Holding period | Trades | Win rate | Average trade | Ordinary-day baseline | **Edge** |
 |---|---|---|---|---|---|---|
@@ -61,6 +82,7 @@ Read these before trusting any number above.
 |---|---|
 | `bt.py` | The backtest: signals, exits, the ordinary-day baseline, costs, verification against `rules.py` |
 | `rules.py` | The live bot's strategy and filter code, exported verbatim |
+| `spy_test.py` | Strategies vs SPY over the same days, the attempts to improve them, and the forward paper trade |
 | `filters_test.py` | Do the risk filters keep you out of bad trades? (training window only) |
 | `research.py` | Testing new indicator ideas with a locked holdout period |
 | `crypto_research.py` | The pre-registered crypto strategy test (failed, see above) |
