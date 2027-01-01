@@ -22,6 +22,18 @@ A *t* below about 2 means the difference could easily be chance. Run as real acc
 
 **What we changed:** Conservative Income is closed to new users. Full output: [`results/spy_test_2026-11-27.txt`](results/spy_test_2026-11-27.txt).
 
+## Three formulas, tested once each: all failed
+
+Rules committed before any result ([`ee50492`](https://github.com/dzeboevvladimir8-sudo/fourcondition-backtest/commit/ee50492)), one setting each, in [`formulas_test.py`](formulas_test.py).
+
+| Formula | Result against its benchmark | Verdict |
+|---|---|---|
+| Volatility targeting on SPY, 1994-2026 | 9.2% a year vs 10.6%, worst drop 40% vs 55%. Better return for the risk, but not clearly (78% of bootstrap samples, 95% needed) and on only 1 of 3 other funds | **Fail** |
+| Trend on SPY, 1994-2026 | 10.7% a year vs 10.6%, worst drop 34% vs 55%. Behind since 2010, and better on only 1 of 3 other funds | **Fail** |
+| Buying at support, 200 stocks, 2016-2026 | +0.27% a trade vs +0.54% for SPY. Deliberately wrong levels did better | **Fail** |
+
+The first two did cut the worst drops on all four funds. Full output: [`results/formulas_test_2026-11-27.txt`](results/formulas_test_2026-11-27.txt).
+
 ## Run it yourself
 
 ```sh

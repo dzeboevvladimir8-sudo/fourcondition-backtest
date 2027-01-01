@@ -1,0 +1,35 @@
+FORMULAS TEST, python formulas_test.py --run (rules fixed in commit ee50492 before this run)
+
+SPY, 1994-01-28 to 2026-11-27 (halves split at 2010-06-25)
+                         per year      vol  Sharpe     worst     $1 ->  invested  half 1  half 2
+Buy and hold                10.6%    18.8%    0.50    -55.2%     27.2x      100%    0.26    0.78
+F1 volatility target         9.2%    13.0%    0.55    -39.9%     17.8x       85%    0.31    0.82
+F2 trend                    10.7%    14.6%    0.60    -33.7%     27.9x       80%    0.54    0.66
+
+QQQ, 2000-03-09 to 2026-11-27 (halves split at 2013-07-19)
+Buy and hold                 7.5%    26.5%    0.33    -83.0%      7.0x      100%    0.01    0.81
+F1 volatility target         9.7%    14.5%    0.58    -34.9%     11.9x       74%    0.31    0.86
+F2 trend                     8.8%    19.1%    0.44    -41.0%      9.4x       76%    0.09    0.76
+
+IWM, 2001-05-30 to 2026-11-27 (halves split at 2014-02-28)
+Buy and hold                 8.3%    23.7%    0.38    -58.6%      7.6x      100%    0.39    0.38
+F1 volatility target         6.3%    14.8%    0.37    -27.8%      4.7x       75%    0.50    0.23
+F2 trend                     5.9%    15.7%    0.33    -33.8%      4.3x       67%    0.52    0.13
+
+EFA, 2002-09-04 to 2026-11-27 (halves split at 2014-10-14)
+Buy and hold                 7.5%    20.7%    0.37    -61.0%      5.8x      100%    0.37    0.38
+F1 volatility target         5.8%    13.6%    0.36    -36.4%      3.9x       82%    0.47    0.24
+F2 trend                     5.7%    13.2%    0.36    -26.5%      3.8x       67%    0.47    0.21
+
+F1 volatility target: FAIL  higher Sharpe True, halves True/True, smaller worst drop True, bootstrap 77.6%, other funds 1/3
+F2 trend: FAIL  higher Sharpe True, halves True/False, smaller worst drop True, bootstrap 81.3%, other funds 1/3
+
+201 tickers, missing 3: BK, CFLT, WBA
+
+F3 SUPPORT, 200 stocks, hold 20 days
+                                      n mths    win   >SPY     avg     SPY   vsSPY     t   vsList     t
+Support                             637  113  51.3%  44.9%  +0.27%  +0.54%  -0.27% -0.91   -0.60% -2.08
+  first half                        314   55  52.2%  46.5%  -0.21%  -0.10%  -0.11% -0.71   -0.84% -2.06
+  second half                       318   58  50.9%  44.0%  +0.82%  +1.20%  -0.38% -0.46   -0.40% -0.79
+Control: fake levels                309  103  59.5%  51.1%  +2.17%  +1.14%  +1.03%  1.66   +0.70%  0.85
+F3 support: FAIL
