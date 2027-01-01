@@ -1,0 +1,26 @@
+REBALANCING TEST, python rebalance_test.py --run (rules fixed in commit 2fa6690 before this run)
+k = 0.618, hold 6 days, to 2026-11-27. Averages are after costs.
+
+SPY vs TLT, months ending 2005-11-30 to 2026-07-31
+  all                 132 trades  avg +1.07%  (before costs +1.15%)  t +3.49  won 64%
+  half 1               66 trades  avg +0.93%  (before costs +1.01%)  t +2.24  won 64%
+  half 2               66 trades  avg +1.21%  (before costs +1.29%)  t +2.67  won 64%
+  stocks ran ahead     88 trades  avg +0.82%  (before costs +0.90%)  t +2.57  won 58%
+  bonds ran ahead      44 trades  avg +1.57%  (before costs +1.65%)  t +2.37  won 75%
+SPY vs IEF (not part of the pass rule)
+  all                 126 trades  avg +0.51%  (before costs +0.59%)  t +1.92  won 55%
+CONTROL, months end 10 days early (not part of the pass rule)
+  all                 131 trades  avg +0.44%  (before costs +0.52%)  t +1.28  won 48%
+VERDICT: PASS
+
+CHECKS WRITTEN AFTER THE VERDICT (rebalance_checks.py, rebalance_days.py); they cannot upgrade it
+1 rewritten with separate code: same 132 trades, same result
+2 median trade +1.28%; without the best 3: +0.75% (t 3.0), best 5: +0.66% (t 2.7), best 10: +0.48% (t 2.0)
+  best: 2020-02-28 +17.9%, 2020-03-31 +16.1%, 2008-10-31 +10.6%; worst: 2019-05-31 -8.1%, 2015-01-30 -7.3%, 2009-04-30 -7.0%
+3 2005-10 +0.61% (t 1.1), 2011-15 +1.40% (t 2.3), 2016-20 +1.40% (t 1.6), 2021-26 +1.03% (t 2.9)
+4 pretend month-end N days early: 0 +1.07%, 1 -0.12%, 2 +0.28%, 3 -0.09%, 4 -0.05%, 5 -0.02%, 6 -0.13%, 7 -0.12%, 8 +0.01%,
+  9 +0.38%, 10 +0.44%, 11 +0.55%, 12 +0.88%, 13 +0.03%, 14 +0.30%, 15 -0.53%, 16 -0.72%, 17 -0.46%, 18 -0.40%, 19 -0.15%, 20 +0.24%
+5 t by setting, holding 2/4/6/8/10 days: k 0.25: 2.5 3.4 3.8 2.7 0.8 | 0.618: 2.1 3.2 3.5 2.2 1.1 | 1.0: 1.8 2.5 2.6 1.4 0.5 | 1.5: 2.5 2.4 3.0 -0.0 -0.2
+6 random directions did as well in 0 of 20,000 shuffles
+7 no shorting, late 2005 to Nov 2026: SPY 11.0% a year, Sharpe 0.64, worst drop 55% | 50/50 7.8%, 0.79, 28% | 50/50 + rule 11.3%, 0.93, 28%
+8 by day (0 = last day): -5 +0.01%, -4 +0.12%, -3 +0.49%, -2 +0.14%, -1 -0.04%, 0 +0.44%, then +1 -0.68% (gives it back)

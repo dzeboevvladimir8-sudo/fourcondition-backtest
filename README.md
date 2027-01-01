@@ -22,6 +22,14 @@ A *t* below about 2 means the difference could easily be chance. Run as real acc
 
 **What we changed:** Conservative Income is closed to new users. Full output: [`results/spy_test_2026-11-27.txt`](results/spy_test_2026-11-27.txt).
 
+## Month-end rebalancing: the first idea to pass
+
+Funds that keep a fixed mix of stocks and bonds have to sell whichever rose more, often near month-end. Rules committed before any result ([`2fa6690`](https://github.com/dzeboevvladimir8-sudo/fourcondition-backtest/commit/2fa6690)), in [`rebalance_test.py`](rebalance_test.py): if SPY and TLT are more than 0.618 standard deviations apart, own the one that lagged for the last 6 trading days of the month.
+
+**132 trades, 2005-2026: +1.07% each after costs, t = 3.49 against a bar of 3, positive in both halves.** The same effect was documented independently by [Harvey, Mazzoleni and Melone](https://www.nber.org/papers/w33554).
+
+Reasons for caution: it was the 19th idea tested; the gain comes mostly from two of the six days, and shifting the window by one day removes it; without the ten best trades t falls to 2.0; and it is published, so it may shrink. It is not part of the bot. Full output and every check: [`results/rebalance_test_2026-11-27.txt`](results/rebalance_test_2026-11-27.txt).
+
 ## Three formulas, tested once each: all failed
 
 Rules committed before any result ([`ee50492`](https://github.com/dzeboevvladimir8-sudo/fourcondition-backtest/commit/ee50492)), one setting each, in [`formulas_test.py`](formulas_test.py).
